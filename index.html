@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amer Karim — Trigonometry Toolkit</title>
+<style>
+:root{--ink:#13212c;--muted:#5b7085;--line:#d8e1e8;--bg:#f5f8fa;--accent:#0b6f9c;--warn:#a3231b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:var(--ink);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:4px 0 0;color:#b9cddc;font-size:.9rem}
+main{max-width:920px;margin:0 auto;padding:18px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:4px}
+input,select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fbfdfe;direction:ltr;text-align:left}
+.hint{color:var(--muted);font-size:.82rem;margin:6px 0 0}
+button{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 18px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+.err{color:var(--warn);font-weight:600}
+footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
+</style>
+<header>
+  <h1>Amer Karim — Trigonometry Toolkit</h1>
+  <p>النسب المثلثية، المثلث القائم، قانون الجيب وجيب التمام، مساحة المثلث، والراديان</p>
+</header>
+<main>
+<section>
+  <h2>1) النسب المثلثية والراديان</h2>
+  <div class="grid">
+    <div><label for="a1">الزاوية (درجة)</label><input id="a1" value="30"></div>
+  </div>
+  <p class="hint">الأداة تقول كمان الربع اللي الزاوية بتقع فيه والقيمة المضبوطة لو الزاوية من الزوايا الخاصة.</p>
+  <p style="margin-top:12px"><button onclick="runRatios()">احسب النسب</button></p>
+  <div id="rout"></div>
+</section>
+
+<section>
+  <h2>2) حل المثلث القائم</h2>
+  <div class="grid">
+    <div><label for="a2">الزاوية الحادة A (درجة)</label><input id="a2" value="30"></div>
+    <div><label for="s2">الضلع المعطى (cm)</label><input id="s2" value="5"></div>
+    <div><label for="w2">الضلع المعطى هو</label>
+      <select id="w2"><option value="opposite">المقابل</option><option value="adjacent">المجاور</option><option value="hypotenuse">الوتر</option></select></div>
+  </div>
+  <p class="hint">sin A = المقابل / الوتر، cos A = المجاور / الوتر، tan A = المقابل / المجاور.</p>
+  <p style="margin-top:12px"><button onclick="runRight()">حل المثلث</button></p>
+  <div id="tout"></div>
+</section>
+
+<section>
+  <h2>3) قانون الجيب</h2>
+  <div class="grid">
+    <div><label for="sa">الضلع a</label><input id="sa" value="5"></div>
+    <div><label for="sA">الزاوية A المقابلة له (درجة)</label><input id="sA" value="30"></div>
+    <div><label for="sB">الزاوية B (درجة)</label><input id="sB" value="60"></div>
+  </div>
+  <p class="hint">a / sin A = b / sin B.</p>
+  <p style="margin-top:12px"><button onclick="runSine()">احسب الضلع b</button></p>
+  <div id="sout"></div>
+</section>
+
+<section>
+  <h2>4) قانون جيب التمام والمساحة</h2>
+  <div class="grid">
+    <div><label for="ca">الضلع a</label><input id="ca" value="3"></div>
+    <div><label for="cb">الضلع b</label><input id="cb" value="4"></div>
+    <div><label for="cC">الزاوية بينهما C (درجة)</label><input id="cC" value="90"></div>
+  </div>
+  <p class="hint">c² = a² + b² − 2ab cos C، والمساحة = ½ a b sin C.</p>
+  <p style="margin-top:12px"><button onclick="runCosine()">احسب</button></p>
+  <div id="cout"></div>
+</section>
+
+<section>
+  <h2>5) من الأضلاع للزاوية</h2>
+  <div class="grid">
+    <div><label for="za">a</label><input id="za" value="3"></div>
+    <div><label for="zb">b</label><input id="zb" value="4"></div>
+    <div><label for="zc">c</label><input id="zc" value="5"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runAngle()">احسب الزاوية المقابلة لـ c</button></p>
+  <div id="zout"></div>
+</section>
+<footer>Amer Karim · حساب المثلثات · الزوايا بالدرجات، والراديان محسوب في القسم الأول</footer>
+</main>
+<script src="lib.js"></script>
+<script>
+function row(t, v) { return '<tr><th>' + t + '</th><td class="num">' + v + '</td></tr>'; }
+function show(id, rows) { document.getElementById(id).innerHTML = '<table>' + rows.join('') + '</table>'; }
+function fail(id, e) { document.getElementById(id).innerHTML = '<p class="err">' + e.message + '</p>'; }
+function num(x) { return Number(x).toLocaleString('en-US', { maximumFractionDigits: 4 }); }
+function v(id) { return document.getElementById(id).value; }
+
+function runRatios() {
+  try {
+    var a = v('a1');
+    var rows = [row('الزاوية بالراديان', num(Trig.toRadians(a))), row('sin', num(Trig.sinDeg(a))), row('cos', num(Trig.cosDeg(a)))];
+    try { rows.push(row('tan', num(Trig.tanDeg(a)))); } catch (e) { rows.push(row('tan', e.message)); }
+    rows.push(row('الربع', Trig.quadrant(a)));
+    var key = String(Number(a));
+    if (Trig.EXACT[key]) {
+      rows.push(row('sin مضبوط', Trig.EXACT[key].sin));
+      rows.push(row('cos مضبوط', Trig.EXACT[key].cos));
+      rows.push(row('tan مضبوط', Trig.EXACT[key].tan));
+    }
+    show('rout', rows);
+  } catch (e) { fail('rout', e); }
+}
+
+function runRight() {
+  try {
+    var t = Trig.rightTriangle(v('a2'), v('s2'), v('w2'));
+    show('tout', [row('الزاوية A', num(t.A) + '°'), row('الزاوية B', num(t.B) + '°'), row('الضلع المقابل', num(t.opposite)), row('الضلع المجاور', num(t.adjacent)), row('الوتر', num(t.hypotenuse))]);
+  } catch (e) { fail('tout', e); }
+}
+
+function runSine() {
+  try {
+    show('sout', [row('الضلع b', num(Trig.sineRuleSide(v('sa'), v('sA'), v('sB'))))]);
+  } catch (e) { fail('sout', e); }
+}
+
+function runCosine() {
+  try {
+    show('cout', [row('الضلع c', num(Trig.cosineRuleSide(v('ca'), v('cb'), v('cC')))), row('المساحة', num(Trig.triangleArea(v('ca'), v('cb'), v('cC'))))]);
+  } catch (e) { fail('cout', e); }
+}
+
+function runAngle() {
+  try {
+    show('zout', [row('الزاوية المقابلة لـ c', num(Trig.cosineRuleAngle(v('za'), v('zb'), v('zc'))) + '°')]);
+  } catch (e) { fail('zout', e); }
+}
+</script>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-trig-toolkit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trigonometry toolkit: ratios, right triangles, the sine and cosine rules, triangle area, radians and exact values, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
