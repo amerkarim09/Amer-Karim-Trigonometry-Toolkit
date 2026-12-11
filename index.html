@@ -101,7 +101,8 @@ function runRatios() {
     var a = v('a1');
     var rows = [row('الزاوية بالراديان', num(Trig.toRadians(a))), row('sin', num(Trig.sinDeg(a))), row('cos', num(Trig.cosDeg(a)))];
     try { rows.push(row('tan', num(Trig.tanDeg(a)))); } catch (e) { rows.push(row('tan', e.message)); }
-    rows.push(row('الربع', Trig.quadrant(a)));
+    var qAr = { first: 'الأول', second: 'الثاني', third: 'الثالث', fourth: 'الرابع', 'on the axis': 'على المحور' };
+    rows.push(row('الربع', qAr[Trig.quadrant(a)] || Trig.quadrant(a)));
     var key = String(Number(a));
     if (Trig.EXACT[key]) {
       rows.push(row('sin مضبوط', Trig.EXACT[key].sin));
